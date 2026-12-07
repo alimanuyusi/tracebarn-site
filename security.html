@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and Data | Tracebarn food-safety ERP</title>
+<link rel="canonical" href="https://tracebarn.com/security">
+<meta property="og:url" content="https://tracebarn.com/security">
+<meta name="description" content="How Tracebarn protects food companies' data: a separate site per customer, HTTPS, nightly off-site backups, role-based access, a full audit trail and export any time.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23f6a609%22/%3E%3Cpath d=%22M16 5l3 7h7l-5.7 4.3 2.2 7.2L16 19l-6.5 4.5 2.2-7.2L6 12h7z%22 fill=%22%23fffdf7%22/%3E%3C/svg%3E"><meta name="theme-color" content="#f6a609">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE the same Tracebarn site: sunrise ground, gold and barn red, ink black
+   IDEA the plant's front office: who we are, how the records are kept, the paperwork
+   PICTURE a small drawing per page in the hero; calm text below
+   COLOUR warm white, gold, barn red, soil brown bands
+   TYPE Big Shoulders Display + Public Sans
+   LAYOUT hero band, then cards or a document with its contents on the left; stacks on phones */
+
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#13100c);--ink:light-dark(#19140e,#f6f0e4);--mute:light-dark(#5b5248,#b9ad9c);--line:light-dark(#ece3d2,#2c251d);--card:light-dark(#ffffff,#1c1712);--tint:light-dark(#fff4dc,#221b13);--gold:#f6a609;--red:#d9452b;--soil:#1e1812;--sky1:light-dark(#ffe1a8,#1a1d3a);--sky2:light-dark(#fff6e3,#3b2b4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.04;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,6.4vw,80px);font-weight:900}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:900;margin:0 0 12px}
+h3{font-size:25px;font-weight:800;margin:0 0 6px}
+p{margin:0 0 14px}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:clamp(17px,1.5vw,20px);max-width:60ch;color:var(--mute)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px "Public Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn.sa{background:var(--gold);color:#1b1404;box-shadow:0 6px 0 #c98400}
+.btn.sa:hover{transform:translateY(-2px);box-shadow:0 8px 0 #c98400}
+.btn.gh{border-color:currentColor;color:inherit}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:900 30px "Big Shoulders Display",sans-serif;text-decoration:none;margin-right:auto}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;padding:6px 0;background:linear-gradient(var(--red),var(--red)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.links a:hover,.links a[aria-current]{background-size:100% 2px}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px;box-shadow:0 4px 0 #c98400}
+.top{background:linear-gradient(180deg,var(--sky1),var(--sky2));position:relative;overflow:hidden}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;position:relative}
+.top .lede{color:light-dark(#4a3f31,#d9cfe6)}
+.top svg.art{width:100%;max-width:360px;justify-self:end}
+.draft{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 14px;border-radius:999px;margin-bottom:18px}
+mark.fill{background:#ffe27a;color:#1b1404;padding:1px 6px;border-radius:5px;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card p{color:var(--mute);font-size:15.5px;margin:0}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
+.ic svg{width:28px;height:28px}
+.tint{background:var(--tint)}
+.dark{background:var(--soil);color:#f6f0e4}.dark .lede,.dark p{color:#d6ccbc}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fact{border-top:4px solid var(--ink);padding-top:12px}
+.fact b{display:block;font:800 22px "Big Shoulders Display",sans-serif}
+.fact span{color:var(--mute);font-size:15px}
+.legal{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+.toc{position:sticky;top:96px;display:grid;gap:2px;font-size:15px;border-left:3px solid var(--line)}
+.toc a{text-decoration:none;padding:6px 14px;color:var(--mute);margin-left:-3px;border-left:3px solid transparent}
+.toc a:hover{color:var(--ink);border-left-color:var(--gold)}
+.doc{max-width:72ch}
+.doc section{padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:30px}
+.doc ul{padding-left:20px;margin:0 0 14px}
+.doc li{margin-bottom:6px}
+.meta{font-size:15px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.close{background:var(--red);color:#fff}.close .btn.sa{box-shadow:0 6px 0 #1b1404}
+footer{background:var(--soil);color:#cbbfae;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer .fh{font-weight:700;color:#f6f0e4;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:var(--gold)}
+footer .logo{color:#f6f0e4}
+.small{font-size:13px;color:#958874;margin:32px auto 0;max-width:1180px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(max-width:900px){.top .wrap,.cols,.legal{grid-template-columns:minmax(0,1fr)}.top svg.art{justify-self:start;max-width:260px}.cards,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.toc{position:static;display:flex;flex-wrap:wrap;border:0;gap:6px}.toc a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:0}.links{display:none}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.cards,.facts,footer .wrap{grid-template-columns:minmax(0,1fr)}nav .btn{display:none}}
+
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="in"><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f6a609"/><path d="M16 5l3 7h7l-5.7 4.3 2.2 7.2L16 19l-6.5 4.5 2.2-7.2L6 12h7z" fill="#fffdf7"/></svg><span class="brand">Tracebarn</span></a><div class="links"><a href="/#lot">How it works</a><a href="/#money">US accounting</a><a href="/#industries">Industries</a><a href="/#compliance">Compliance</a><a href="/security" aria-current="page">Security</a><a href="/about">About</a></div><a class="btn sa" href="/#demo">Book a demo</a></div></nav>
+<main>
+<header class="band top"><div class="wrap"><div><h1>Your data, protected and always yours</h1><p class="lede" style="margin-top:16px">A food company's lot records, recipes, customers and books are the business. Here is how Tracebarn keeps them safe, and how you take them with you if you ever leave.</p></div><svg class="art" viewBox="0 0 360 260" aria-hidden="true"><ellipse cx="180" cy="246" rx="150" ry="12" fill="#00000014"/><rect x="70" y="60" width="220" height="180" rx="14" fill="#1e1812"/><rect x="88" y="80" width="184" height="26" rx="6" fill="#2f271e"/><circle cx="104" cy="93" r="5" fill="#3f9a52"/><rect x="118" y="89" width="110" height="8" rx="4" fill="#5b4a3a"/><rect x="88" y="118" width="184" height="26" rx="6" fill="#2f271e"/><circle cx="104" cy="131" r="5" fill="#3f9a52"/><rect x="118" y="127" width="80" height="8" rx="4" fill="#5b4a3a"/><rect x="88" y="156" width="184" height="26" rx="6" fill="#2f271e"/><circle cx="104" cy="169" r="5" fill="#f6a609"/><rect x="118" y="165" width="130" height="8" rx="4" fill="#5b4a3a"/><rect x="88" y="194" width="184" height="26" rx="6" fill="#2f271e"/><circle cx="104" cy="207" r="5" fill="#3f9a52"/><rect x="118" y="203" width="96" height="8" rx="4" fill="#5b4a3a"/><g transform="translate(232 120)"><rect x="-42" y="0" width="84" height="70" rx="12" fill="#f6a609"/><path d="M-24 0v-18a24 24 0 0 1 48 0v18" stroke="#f6a609" stroke-width="12" fill="none"/><circle cy="30" r="9" fill="#1b1404"/><rect x="-3" y="34" width="6" height="18" rx="3" fill="#1b1404"/></g></svg></div></header>
+
+<section class="band"><div class="wrap"><div class="cards"><div class="card"><div class="ic" style="background:#ffd27a"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1b1404" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>Your own site and database</h3><p>Each company runs on its own separate site with its own database. No other customer can see or reach your records.</p></div><div class="card"><div class="ic" style="background:#9fd8d3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1b1404" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Encrypted in transit</h3><p>Every connection to Tracebarn runs over HTTPS. Stored passwords and connection keys for banks and partners are encrypted.</p></div><div class="card"><div class="ic" style="background:#bfe3a8"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1b1404" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15l2 2 3-4"/></svg></div><h3>Nightly off-site backups</h3><p>An encrypted backup of every site is taken each night and kept with a separate storage provider, so one outage cannot take both.</p></div><div class="card"><div class="ic" style="background:#ffb39b"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1b1404" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M17 8h4M19 6v4"/></svg></div><h3>Access by role</h3><p>Each person sees only what their role allows. The warehouse does not see payroll, and purchases and payments above a set limit wait for approval.</p></div><div class="card"><div class="ic" style="background:#ffd27a"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1b1404" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></div><h3>A full audit trail</h3><p>Every change records who made it and when. Submitted documents cannot be edited, only cancelled and amended, which is what auditors expect.</p></div><div class="card"><div class="ic" style="background:#9fd8d3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1b1404" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div><h3>Your exit, any time</h3><p>Export any list or report to Excel or CSV whenever you like, and ask for a full copy of your database. Your data is never held back.</p></div></div></div></section>
+<section class="band dark"><div class="wrap cols">
+  <div><h2>Where it runs</h2><p>Sites are hosted in <mark class="fill">United States data centers, provider to confirm</mark>. Backups are kept with a different provider from the one that runs the site.</p><p>We watch for failed backups and errors every day, and we test restoring a backup before we rely on it.</p></div>
+  <div><h2>What we will not claim</h2><p>Tracebarn is not yet SOC 2 audited. If your customers or your auditor require a SOC 2 report or a security questionnaire, tell us on the demo call and we will walk through our controls and our plans in detail.</p><p>Found a security problem? Email <mark class="fill">security@tracebarn.com</mark> and we will answer within one business day.</p></div>
+</div></section>
+<section class="band close"><div class="wrap cta"><h2 style="margin:0">Questions from your IT or QA team?</h2><a class="btn sa" href="/#demo">Book a demo</a></div></section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div><a class="logo" href="/" style="margin-bottom:10px"><span class="brand">Tracebarn</span></a><p>The food-safety ERP for American food processors, co-packers and importers.</p></div>
+    <div><p class="fh">Product</p><ul><li><a href="/#lot">How it works</a></li><li><a href="/#money">US accounting</a></li><li><a href="/#compliance">Compliance</a></li><li><a href="/#pricing">Pricing</a></li></ul></div>
+    <div><p class="fh">Company</p><ul><li><a href="/about">About</a></li><li><a href="/security">Security and data</a></li><li><a href="/#demo">Book a demo</a></li></ul></div>
+    <div><p class="fh">Legal</p><ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of use</a></li></ul></div>
+  </div>
+  <p class="small">© <span id="yr">2026</span> Tracebarn. FSMA, FSVP, SQF and BRCGS are named for the programs the software supports; no certification of the software is implied.</p>
+</footer>
+<script>{const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+</body>
+</html>
